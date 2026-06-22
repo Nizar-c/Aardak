@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  صفحة هبوط «عَرْضك» — جاهزة للنشر.
+  التحقّق قبل البناء: اجمع تسجيلات قائمة الانتظار.
+
+  لتفعيل نموذج البريد (دقيقتان):
+  1) أنشئ نموذجًا مجانيًا على https://formspree.io  واحصل على معرّفك.
+  2) استبدل YOUR_FORM_ID في السطر (action) أدناه بمعرّفك.
+     بديل أبسط: احذف النموذج واجعل الأزرار روابط إلى Google Form/Tally.
+  للنشر المجاني: ارفع هذا الملف على Netlify Drop أو Vercel أو GitHub Pages.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>عَرْضك — اكسب عملاءك بعرضٍ احترافي في دقيقة</title>
+<meta name="description" content="عرض سعر + نطاق عمل + عقد مبدئي بالعربية والفرنسية والإنجليزية، من وصفٍ بجملة. أداة للمستقلين العرب." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7F4;
+    --ink:#18211E;
+    --muted:#5C665F;
+    --pine:#114A40;
+    --pine-deep:#0C342D;
+    --saffron:#E2972F;
+    --saffron-soft:#F7E7CC;
+    --line:#DDE3DB;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 18px 50px -24px rgba(12,52,45,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .display{font-family:"Markazi Text",serif;line-height:1.1;font-weight:600}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.2) blur(8px);
+    background:rgba(246,247,244,.78);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .mark{font-family:"Markazi Text",serif;font-weight:700;font-size:30px;color:var(--pine);letter-spacing:.5px}
+  .mark span{color:var(--saffron)}
+  .nav-cta{font-size:15px;font-weight:600;color:var(--pine);text-decoration:none;border:1.5px solid var(--pine);
+    padding:9px 18px;border-radius:999px;transition:.2s}
+  .nav-cta:hover{background:var(--pine);color:#fff}
+
+  /* hero */
+  .hero{padding:64px 0 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--pine);
+    background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--saffron);display:inline-block}
+  h1{font-size:clamp(40px,6vw,68px);color:var(--ink);margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--pine);position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;inset-inline:-2px;bottom:.08em;height:.28em;background:var(--saffron-soft);z-index:-1;border-radius:3px}
+  .lede{font-size:19px;color:var(--muted);max-width:30em;margin-bottom:30px}
+
+  /* form */
+  .signup{display:flex;gap:10px;flex-wrap:wrap;max-width:480px}
+  .signup input{flex:1;min-width:200px;padding:15px 18px;border:1.5px solid var(--line);border-radius:12px;
+    font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  .signup input:focus{outline:3px solid var(--saffron-soft);border-color:var(--saffron)}
+  .btn{cursor:pointer;border:none;font-family:inherit;font-weight:700;font-size:16px;
+    background:var(--saffron);color:#22160A;padding:15px 26px;border-radius:12px;transition:transform .15s, box-shadow .2s;
+    box-shadow:0 10px 24px -12px rgba(226,151,47,.9)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .form-note{font-size:13px;color:var(--muted);margin-top:12px}
+  .form-msg{font-size:15px;font-weight:600;margin-top:14px;min-height:1.2em}
+  .form-msg.ok{color:var(--pine)}
+  .form-msg.err{color:#B23A2E}
+
+  /* signature visual: brief -> proposal */
+  .stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .brief{align-self:flex-start;background:var(--pine-deep);color:#EAF2EE;border-radius:14px 14px 14px 4px;
+    padding:14px 18px;font-size:15.5px;max-width:90%;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(8px);animation:rise .6s ease-out .1s forwards}
+  .brief .who{display:block;font-size:11px;letter-spacing:1px;color:#7FB3A3;margin-bottom:4px;font-weight:600}
+  .caret{display:inline-block;width:2px;height:1em;background:var(--saffron);vertical-align:-2px;margin-inline-start:2px;
+    animation:blink 1s steps(1) infinite}
+  .arrow{align-self:center;color:var(--saffron);font-size:24px;opacity:0;animation:fade .5s ease-out .55s forwards}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) .7s forwards}
+  .doc-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
+    background:var(--pine);color:#fff}
+  .doc-top .t{font-family:"Markazi Text",serif;font-weight:600;font-size:21px}
+  .langs{display:flex;gap:6px}
+  .langs span{font-size:11px;font-weight:700;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:999px}
+  .doc-body{padding:20px}
+  .row{padding:13px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .label{font-size:12px;font-weight:700;color:var(--saffron);letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+  .row .label::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--saffron)}
+  .skel{height:9px;border-radius:6px;background:linear-gradient(90deg,#EFF2ED,#E3E8E0,#EFF2ED);background-size:200% 100%;
+    animation:shimmer 2.2s linear infinite;margin:6px 0}
+  .skel.s1{width:96%}.skel.s2{width:78%}.skel.s3{width:88%}.skel.s4{width:62%}
+
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes fade{to{opacity:1}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* problem */
+  .band{background:var(--pine);color:#EAF2EE;margin-top:50px}
+  .band .wrap{padding:60px 0}
+  .band h2{font-size:clamp(26px,3.6vw,38px);color:#fff;max-width:18em;margin-bottom:14px}
+  .band p{color:#BBD3CA;font-size:18px;max-width:34em}
+
+  /* steps */
+  .section{padding:80px 0}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--saffron);margin-bottom:10px}
+  .section h2{font-size:clamp(28px,4vw,44px);margin-bottom:42px;max-width:16em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative}
+  .step .n{font-family:"Markazi Text",serif;font-weight:700;font-size:46px;color:var(--saffron);line-height:1}
+  .step h3{font-size:20px;margin:10px 0 8px;color:var(--pine)}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  /* benefits */
+  .benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .ben{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .ben .ic{flex:none;width:42px;height:42px;border-radius:11px;background:var(--saffron-soft);color:var(--pine);
+    display:grid;place-items:center;font-family:"Markazi Text",serif;font-weight:700;font-size:22px}
+  .ben h3{font-size:18px;color:var(--ink);margin-bottom:4px}
+  .ben p{font-size:15px;color:var(--muted)}
+
+  /* final cta */
+  .final{background:linear-gradient(180deg,var(--pine),var(--pine-deep));color:#fff}
+  .final .wrap{padding:74px 0;text-align:center}
+  .final h2{font-size:clamp(30px,4.5vw,50px);color:#fff;margin-bottom:14px}
+  .final p{color:#CFE2DA;font-size:18px;margin-bottom:30px}
+  .final .signup{margin-inline:auto;justify-content:center}
+  .final .offer{display:inline-block;margin-top:18px;font-size:14px;color:#F4D8AE;font-weight:600}
+
+  footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+  footer .disc{font-size:12.5px;opacity:.85;margin-top:6px}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .stage{order:2}
+    .steps{grid-template-columns:1fr}
+    .benefits{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .brief,.doc{opacity:1;transform:none}.arrow{opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">عَرْض<span>ك</span></div>
+    <a class="nav-cta" href="#join">انضمّ لقائمة الانتظار</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><b></b>قريبًا — وصول مبكّر لأول 50</span>
+        <h1 class="display">اكسب عملاءك بعرضٍ <em>احترافي</em> في دقيقة</h1>
+        <p class="lede">عرض سعر + نطاق عمل + عقد مبدئي، بالعربية والفرنسية والإنجليزية. صِف مشروعك بجملة، ودع الباقي علينا.</p>
+        <form class="signup js-form" action="https://formspree.io/f/mjgqvkpa" method="POST">
+          <input type="email" name="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" />
+          <button class="btn" type="submit">أريد الأداة</button>
+        </form>
+        <p class="form-msg js-msg" role="status" aria-live="polite"></p>
+        <p class="form-note">بلا رسائل مزعجة. ندعوك أول من نطلق.</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="brief">
+          <span class="who">طلبك</span>
+          صمّم لي هوية بصرية لمقهى، الميزانية 4000 درهم، التسليم خلال أسبوعين<span class="caret"></span>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="doc">
+          <div class="doc-top">
+            <span class="t">عرضك جاهز</span>
+            <span class="langs"><span>ع</span><span>FR</span><span>EN</span></span>
+          </div>
+          <div class="doc-body">
+            <div class="row">
+              <div class="label">العرض</div>
+              <div class="skel s1"></div><div class="skel s2"></div>
+            </div>
+            <div class="row">
+              <div class="label">نطاق العمل</div>
+              <div class="skel s3"></div><div class="skel s4"></div>
+            </div>
+            <div class="row">
+              <div class="label">العقد المبدئي</div>
+              <div class="skel s2"></div><div class="skel s1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="display">تخسر العميل أحيانًا لا لأنك أضعف، بل لأن عرضك وصل متأخّرًا أو غير مرتّب.</h2>
+      <p>ساعات تضيع في كل عرض، وعقود لا أحد يكتبها — فتقع المشاكل عند الدفع. «عَرْضك» يحوّل وصفًا بجملة إلى مستند مقنع يحميك ويقنع عميلك.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker">كيف يعمل</div>
+      <h2 class="display">من فكرة في رأسك إلى مستند يُرسَل — ثلاث خطوات.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">١</div>
+          <h3>صِف المشروع</h3>
+          <p>اكتب الخدمة والميزانية ومدّة التسليم بجملتين، بلغتك العادية.</p>
+        </div>
+        <div class="step">
+          <div class="n">٢</div>
+          <h3>يولّد العرض</h3>
+          <p>عرض احترافي + نطاق عمل واضح + عقد مبدئي، منسّق وجاهز.</p>
+        </div>
+        <div class="step">
+          <div class="n">٣</div>
+          <h3>عدّل وأرسل</h3>
+          <p>راجع، حمّل PDF بالعربية أو الفرنسية أو الإنجليزية، وأرسله لعميلك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="kicker">لماذا «عَرْضك»</div>
+      <h2 class="display">مصمّم ليجعلك تبدو محترفًا وتُدفع في وقتك.</h2>
+      <div class="benefits">
+        <div class="ben"><div class="ic">٣</div><div><h3>ثلاث لغات</h3><p>عربية وفرنسية وإنجليزية — لعملائك المحليين والدوليين.</p></div></div>
+        <div class="ben"><div class="ic">✓</div><div><h3>يحميك</h3><p>عقد مبدئي واضح يقلّل نزاعات الدفع والتأخير.</p></div></div>
+        <div class="ben"><div class="ic">↑</div><div><h3>يرفع القبول</h3><p>عرض منظّم ومقنع يميّزك عن منافس مستعجل.</p></div></div>
+        <div class="ben"><div class="ic">⏱</div><div><h3>دقيقة لا ساعة</h3><p>وقتك للعمل المدفوع، لا للأوراق.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="join">
+    <div class="wrap">
+      <h2 class="display">كن أول من يجرّبها</h2>
+      <p>ندعو المسجّلين تباعًا. سجّل بريدك ونعلمك فور الإطلاق.</p>
+      <form class="signup js-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="email" name="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" />
+        <button class="btn" type="submit">انضمّ لقائمة الانتظار</button>
+      </form>
+      <p class="form-msg js-msg" role="status" aria-live="polite"></p>
+      <span class="offer">★ أول 50 مشتركًا: وصول مبكّر وخصم مؤسِّس</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>عَرْضك — أداة للمستقلين العرب.</div>
+    <div class="disc">العروض والعقود مسوّدات قابلة للتعديل، وليست استشارة قانونية.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.js-form').forEach(function(form){
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var msg = form.parentElement.querySelector('.js-msg');
+      var btn = form.querySelector('button');
+      var data = new FormData(form);
+      btn.disabled = true; btn.style.opacity = .7;
+      if(msg){ msg.className = 'form-msg js-msg'; msg.textContent = 'جارٍ الإرسال…'; }
+      try{
+        var res = await fetch(form.action, { method:'POST', body:data, headers:{ 'Accept':'application/json' } });
+        if(res.ok){
+          form.reset();
+          if(msg){ msg.classList.add('ok'); msg.textContent = 'تم! ستصلك دعوة الوصول المبكّر. شكرًا.'; }
+        } else {
+          throw new Error('bad');
+        }
+      }catch(err){
+        if(msg){ msg.classList.add('err'); msg.textContent = 'تعذّر الإرسال. تحقّق من اتصالك وحاول مجددًا.'; }
+      }finally{
+        btn.disabled = false; btn.style.opacity = 1;
+      }
+    });
+  });
+</script>
+</body>
+</html>
